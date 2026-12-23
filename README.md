@@ -1,5 +1,7 @@
 # Higher Order Bibliometry
 
+For those who believe it.
+
 A static, browser-based research impact explorer using the OpenAlex REST API.
 
 ## Run locally
