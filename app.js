@@ -38,7 +38,7 @@ head.onclick=e=>{let k=e.target.dataset.k;if(k){dir=k===sort?-dir:-1;sort=k;tabl
 rows.onclick=e=>{if(e.target.dataset.index!=null){let chosen=r.rows[e.target.dataset.index];if(level===1)tabs[0].click();selected=chosen;draw()}}
 $('search').oninput=mode.onchange=()=>r&&(table(),draw())
 alpha.oninput=()=>val.value=(alpha.value/100).toFixed(2);alpha.onchange=()=>data&&run()
-function canvas(c){let w=c.clientWidth;c.width=w*2;c.height=460;let ctx=c.getContext('2d');ctx.scale(2,2);ctx.font='11px system-ui';return [ctx,w]}
+function canvas(c){let w=c.clientWidth;c.width=w*2;c.height=460;let ctx=c.getContext('2d');ctx.scale(2,2);ctx.font='11px '+getComputedStyle(c).fontFamily;return [ctx,w]}
 function draw(){
  if(!r)return
  let [c,w]=canvas(chart)
@@ -130,3 +130,5 @@ tabs.forEach((b,i)=>b.onclick=()=>{
 })
 tabs[0].click()
 example.click()
+
+document.fonts.load('11px "Latin Modern Roman"').then(draw, console.error)
